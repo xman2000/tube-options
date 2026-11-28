@@ -2,7 +2,7 @@
 
 A lightweight Firefox add-on for a cleaner YouTube: hide Shorts and the shelves you don't want, and choose how many videos fit on a row.
 
-![Before and after: Shorts and extra shelves gone, more videos per row](docs/before-after.png)
+![Tube Options: choose videos per row and which shelves to hide, right from the toolbar](docs/panel.png)
 
 ## Features
 
@@ -15,7 +15,7 @@ A lightweight Firefox add-on for a cleaner YouTube: hide Shorts and the shelves 
 - **Videos per row:** 3 to 8 on the home page, subscriptions and channel video lists, or YouTube's default.
 - **Lightweight and private:** no tracking, no data collection, no network requests.
 
-![The settings panel](docs/panel.png)
+![Before and after: Shorts and extra shelves gone, more videos per row](docs/before-after.png)
 
 ## Install
 
