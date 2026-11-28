@@ -1,0 +1,72 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root { --fg: #15141a; --muted: #5b5b66; --bg: #fff; --line: #d7d7db; --accent: #0060df; --accent-fg: #fff; --hover: #f0f0f4; }
+    @media (prefers-color-scheme: dark) {
+      :root { --fg: #fbfbfe; --muted: #b0b0b8; --bg: #2b2a33; --line: #52525e; --accent: #00ddff; --accent-fg: #15141a; --hover: #3a3944; }
+    }
+    body { font: 14px system-ui, sans-serif; margin: 12px; color: var(--fg); background: var(--bg); width: 340px; }
+    h1 { font-size: 15px; margin: 0 0 12px; }
+    .hint { color: var(--muted); font-size: 12.5px; margin: 0; }
+    .label { font-weight: 600; margin: 0 0 8px; }
+    section { padding: 0 0 14px; margin: 0 0 12px; border-bottom: 1px solid var(--line); }
+    .choices { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .choices button {
+      font: inherit; min-width: 34px; padding: 5px 9px; cursor: pointer;
+      color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 4px;
+    }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+
+    details { margin: 0; }
+    summary {
+      display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none;
+      font-weight: 600; padding: 4px 0; user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::before {
+      content: ""; width: 7px; height: 7px; flex: none; margin: 0 2px 0 1px;
+      border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+      transform: rotate(-45deg); transition: transform .15s;
+    }
+    details[open] summary::before { transform: rotate(45deg); margin-top: -3px; }
+    summary .count { margin-left: auto; font-weight: 400; color: var(--muted); font-size: 12.5px; }
+    .tools { display: flex; gap: 12px; margin: 6px 0 4px 20px; font-size: 12.5px; }
+    .tools button { font: inherit; border: 0; padding: 0; background: none; color: var(--accent); cursor: pointer; }
+    .tools button:hover { text-decoration: underline; }
+    ul { list-style: none; margin: 4px 0 0; padding: 0; }
+    li label {
+      display: flex; gap: 10px; align-items: flex-start; padding: 6px 6px 6px 20px; border-radius: 4px; cursor: pointer;
+    }
+    li label:hover { background: var(--hover); }
+    li input { margin: 2px 0 0; accent-color: var(--accent); width: 15px; height: 15px; flex: none; }
+    li .where { display: block; color: var(--muted); font-size: 12px; }
+    .footer { margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Tube Options</h1>
+
+  <section>
+    <p class="label" id="perRowLabel">Videos per row</p>
+    <div class="choices" role="group" aria-labelledby="perRowLabel" id="choices"></div>
+    <p class="hint">Home page, subscriptions and channel video lists.</p>
+  </section>
+
+  <details id="drawer">
+    <summary>Hide shelves <span class="count" id="count"></span></summary>
+    <div class="tools">
+      <button type="button" id="all">Hide all</button>
+      <button type="button" id="none">Show all</button>
+    </div>
+    <ul id="shelves"></ul>
+  </details>
+
+  <p class="hint footer">Changes apply straight away.</p>
+
+  <script src="shelves.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

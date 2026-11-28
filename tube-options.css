@@ -1,0 +1,69 @@
+/*
+ * Tube Options stylesheet. Firefox applies it natively as YouTube changes the page;
+ * no observers or timers run in the page.
+ *
+ * Part 1: Shorts (on unless the user turns it off, which sets data-ns-show-shorts on <html>).
+ * Part 2: Other shelf types. tube-options.js labels each shelf with data-ns-kind; the kinds the
+ *         user wants hidden are listed in <html data-ns-hide="...">.
+ */
+
+/* ---------- Part 1: Shorts ---------- */
+
+/* Shorts shelves and Shorts cards */
+html:not([data-ns-show-shorts]) :is(
+  ytd-reel-shelf-renderer,
+  ytd-rich-shelf-renderer[is-shorts],
+  ytd-reel-item-renderer,
+  ytm-shorts-lockup-view-model,
+  ytm-shorts-lockup-view-model-v2,
+  ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+  ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2),
+  grid-shelf-view-model:has(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2),
+  yt-horizontal-list-renderer:has(ytd-reel-item-renderer, ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2),
+  ytd-item-section-renderer:has(> #contents > ytd-reel-shelf-renderer:only-child),
+
+  /* Video cards linking to a Short (home, subscriptions, search, sidebar, history, playlists, channels, notifications) */
+  ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+  ytd-video-renderer:has(a[href^="/shorts/"]),
+  ytd-grid-video-renderer:has(a[href^="/shorts/"]),
+  ytd-compact-video-renderer:has(a[href^="/shorts/"]),
+  ytd-playlist-video-renderer:has(a[href^="/shorts/"]),
+  ytd-playlist-panel-video-renderer:has(a[href^="/shorts/"]),
+  ytd-notification-renderer:has(a[href*="/shorts/"]),
+  yt-lockup-view-model:has(a[href^="/shorts/"]),
+
+  /* Video cards with the SHORTS thumbnail badge */
+  ytd-rich-item-renderer:has(ytd-thumbnail-overlay-time-status-renderer[overlay-style="SHORTS"]),
+  ytd-video-renderer:has(ytd-thumbnail-overlay-time-status-renderer[overlay-style="SHORTS"]),
+  ytd-grid-video-renderer:has(ytd-thumbnail-overlay-time-status-renderer[overlay-style="SHORTS"]),
+  ytd-compact-video-renderer:has(ytd-thumbnail-overlay-time-status-renderer[overlay-style="SHORTS"]),
+
+  /* Navigation: Shorts in the side menu and mini menu, Shorts tab on channel pages */
+  ytd-guide-entry-renderer:has(a[title="Shorts"]),
+  ytd-guide-entry-renderer:has(a[href^="/shorts"]),
+  ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+  ytd-mini-guide-entry-renderer:has(a[href^="/shorts"]),
+  yt-tab-shape[tab-title="Shorts"],
+  tp-yt-paper-tab:has(> .tab-content[tab-title="Shorts"]),
+  yt-tab-shape:has(a[href$="/shorts"])
+) {
+  display: none !important;
+}
+
+/* ---------- Part 2: other shelf types ---------- */
+
+html[data-ns-hide~="mostRelevant"] [data-ns-kind="mostRelevant"],
+html[data-ns-hide~="latestFrom"] [data-ns-kind="latestFrom"],
+html[data-ns-hide~="posts"] [data-ns-kind="posts"],
+html[data-ns-hide~="peopleAlsoWatched"] [data-ns-kind="peopleAlsoWatched"],
+html[data-ns-hide~="forYou"] [data-ns-kind="forYou"],
+html[data-ns-hide~="previouslyWatched"] [data-ns-kind="previouslyWatched"],
+html[data-ns-hide~="channelsNewToYou"] [data-ns-kind="channelsNewToYou"],
+html[data-ns-hide~="relatedSearches"] [data-ns-kind="relatedSearches"],
+html[data-ns-hide~="news"] [data-ns-kind="news"],
+html[data-ns-hide~="games"] [data-ns-kind="games"],
+html[data-ns-hide~="other"] [data-ns-kind="other"],
+/* Related-search cards have their own element, so they can be hidden before labelling */
+html[data-ns-hide~="relatedSearches"] ytd-search ytd-horizontal-card-list-renderer {
+  display: none !important;
+}
